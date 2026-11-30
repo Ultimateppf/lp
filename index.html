@@ -323,6 +323,12 @@
     .selector{padding:20px 16px}
   }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} html{scroll-behavior:auto} }
+
+  /* === Textos corridos justificados (30/11) — títulos, botões e blocos centralizados ficam como estão === */
+  .lede, .vid-copy > p, .vid-checks li, .whatis p, .step > div > span, .ba-note .lead, .ba-pts li > div, .faq .a, .rh-pt{
+    text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; hyphenate-limit-chars:6 3 3;
+  }
+  .step > div > span{display:block}
 </style>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QGBHX75JZG"></script>
