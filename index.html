@@ -629,7 +629,8 @@
   })();
   function lpSlug(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60); }
   function trackQS(veic){
-    var p=["utm_source=lp","utm_medium=landing","utm_campaign=lp-ultra"];
+    var cg=(TRACK.utm_source==="chatgpt");
+    var p=cg?["utm_source=chatgpt","utm_medium="+encodeURIComponent(TRACK.utm_medium||"cpc"),"utm_campaign="+encodeURIComponent(TRACK.utm_campaign||"chatgpt")]:["utm_source=lp","utm_medium=landing","utm_campaign=lp-ultra"];
     var vt=lpSlug(veic); if(vt) p.push("utm_term="+encodeURIComponent(vt));
     if(TRACK.fbclid) p.push("fbclid="+encodeURIComponent(TRACK.fbclid));
     if(TRACK.gclid) p.push("gclid="+encodeURIComponent(TRACK.gclid));
