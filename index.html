@@ -623,7 +623,7 @@
   var TRACK = (function(){
     var q = {}, sp;
     try{ sp = new URLSearchParams(location.search); }catch(e){ sp=null; }
-    var keys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
+    var keys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","oppref"];
     if(sp){ keys.forEach(function(k){ var v=sp.get(k); if(v) q[k]=v; }); }
     return q;
   })();
@@ -634,6 +634,7 @@
     var vt=lpSlug(veic); if(vt) p.push("utm_term="+encodeURIComponent(vt));
     if(TRACK.fbclid) p.push("fbclid="+encodeURIComponent(TRACK.fbclid));
     if(TRACK.gclid) p.push("gclid="+encodeURIComponent(TRACK.gclid));
+    if(TRACK.oppref) p.push("oppref="+encodeURIComponent(TRACK.oppref));
     var ref=[]; ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){ if(TRACK[k]) ref.push(k.replace("utm_","")+":"+TRACK[k]); });
     if(ref.length) p.push("lp_ref="+encodeURIComponent(ref.join("|")));
     return p.join("&");
